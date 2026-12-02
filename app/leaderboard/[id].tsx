@@ -23,6 +23,7 @@ interface LeaderboardEntry {
 }
 
 import { useAuth } from '@/components/auth/auth-provider'
+import { ReclaimDemo } from '@/components/reclaim/reclaimui'
 export default function LeaderboardScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
@@ -109,8 +110,7 @@ export default function LeaderboardScreen() {
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
         const randomValue = Math.floor(Math.random() * 101)
-      const updatedata=
-           { id, points: randomValue } 
+      const updatedata={ id, points: randomValue } 
       Alert.alert(
         'Verify with Reclaim Protocol',
         'This will verify your engagement using zero-knowledge proofs. Continue?',
@@ -275,7 +275,8 @@ export default function LeaderboardScreen() {
         }
       />
       <View style={styles.footer}>
-        <TouchableOpacity
+      <ReclaimDemo/>
+        {/* <TouchableOpacity
           style={[styles.reclaimButton, !isParticipating && { opacity: 0.6 }]}
           onPress={handleVerifyWithReclaim}
           disabled={!isParticipating}
@@ -287,7 +288,7 @@ export default function LeaderboardScreen() {
             <Ionicons name="shield-checkmark" size={20} color={COLORS.WHITE} />
             <Text style={styles.reclaimButtonText}>Verify with Reclaim</Text>
           </LinearGradient>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </View>
     </LinearGradient>
   )

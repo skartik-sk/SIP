@@ -12,9 +12,9 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: '#0E151A',
           borderTopWidth: 1,
-          height: 100,
-          paddingBottom: 40,
-          paddingTop: 15,
+          height: 65,
+
+          paddingTop: 10,
           paddingHorizontal: 20,
           
         },
